@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SECURE-SHIELD: Password Entropy & Breach Analyzer</title>
+    
+    <!-- External Fonts for Tech/Cybersecurity Aesthetic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- Link to Cyberpunk Stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- Main Container App Grid -->
+    <div class="app-container">
+        
+        <!-- Header Panel -->
+        <header class="app-header">
+            <div class="header-left">
+                <span class="shield-icon">🛡️</span>
+                <h1>SECURE-SHIELD: PASSWORD ENTROPY & BREACH ANALYZER</h1>
+            </div>
+            <div class="header-right">
+                <span class="status-lamp status-online">●</span>
+                <span class="status-text">SYSTEM ONLINE</span>
+            </div>
+        </header>
+
+        <!-- Main Workspace (Responsive Columns) -->
+        <main class="app-main-grid">
+            
+            <!-- Left Column: Input Panel & Generator Config -->
+            <section class="left-column">
+                
+                <!-- Input Card -->
+                <div class="glass-card input-card">
+                    <h2 class="card-title">PASSWORD VULNERABILITY INPUT</h2>
+                    
+                    <div class="input-wrapper">
+                        <input type="password" id="passwordInput" placeholder="Enter target password..." autocomplete="off" class="monospace-input">
+                        <button type="button" id="togglePasswordVisibility" class="visibility-btn" title="Toggle visibility">👁️</button>
+                    </div>
+
+                    <div class="checkbox-container inline-checkbox">
+                        <input type="checkbox" id="showPasswordCheckbox">
+                        <label for="showPasswordCheckbox">Show Plaintext Password</label>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="action-buttons-group">
+                        <button id="btnAnalyze" class="btn btn-primary">ANALYZE THREAT</button>
+                        <button id="btnClear" class="btn btn-secondary">CLEAR DATA</button>
+                    </div>
+                </div>
+
+                <!-- Generator Card -->
+                <div class="glass-card generator-card">
+                    <h2 class="card-title">SECURE PASSWORD GENERATOR ENGINE</h2>
+                    
+                    <!-- Length Control -->
+                    <div class="slider-group">
+                        <div class="slider-labels">
+                            <span class="label-txt">Password Length</span>
+                            <span id="lengthDisplay" class="value-txt">16</span>
+                        </div>
+                        <input type="range" id="genLength" min="6" max="64" value="16" class="range-slider">
+                    </div>
+
+                    <!-- Option Toggles -->
+                    <div class="generator-options">
+                        <div class="checkbox-container">
+                            <input type="checkbox" id="genUpper" checked>
+                            <label for="genUpper">Include Uppercase Letters (A-Z)</label>
+                        </div>
+                        <div class="checkbox-container">
+                            <input type="checkbox" id="genLower" checked>
+                            <label for="genLower">Include Lowercase Letters (a-z)</label>
+                        </div>
+                        <div class="checkbox-container">
+                            <input type="checkbox" id="genDigits" checked>
+                            <label for="genDigits">Include Numeric Digits (0-9)</label>
+                        </div>
+                        <div class="checkbox-container">
+                            <input type="checkbox" id="genSpecial" checked>
+                            <label for="genSpecial">Include Special Symbols (!@#$)</label>
+                        </div>
+                        <div class="checkbox-container">
+                            <input type="checkbox" id="genAmbiguous">
+                            <label for="genAmbiguous">Exclude Similar Characters (l, 1, O, 0)</label>
+                        </div>
+                    </div>
+
+                    <!-- Generate Trigger -->
+                    <div class="generator-action">
+                        <button id="btnGenerate" class="btn btn-outline-cyan">GENERATE HIGH-ENTROPY PASSWORD</button>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Right Column: Visual Metrics & Logger -->
+            <section class="right-column">
+                
+                <div class="glass-card metrics-card">
+                    <h2 class="card-title">REAL-TIME THREAT & METRIC PROFILE</h2>
+                    
+                    <!-- Circular Gauge + Text Stats Grid -->
+                    <div class="metrics-dashboard">
+                        
+                        <!-- Circular Arc Score SVG -->
+                        <div class="radial-gauge-container">
+                            <svg class="radial-gauge" viewBox="0 0 120 120">
+                                <circle cx="60" cy="60" r="50" class="gauge-track"></circle>
+                                <circle cx="60" cy="60" r="50" id="gaugeProgress" class="gauge-progress" stroke-dasharray="314.16" stroke-dashoffset="314.16"></circle>
+                            </svg>
+                            <div class="radial-label-box">
+                                <span id="gaugeScore" class="gauge-score">0</span>
+                                <span id="gaugeLabel" class="gauge-label-txt text-muted">IDLE</span>
+                            </div>
+                        </div>
+
+                        <!-- General Statistics readout -->
+                        <div class="stats-text-list">
+                            <div class="stat-item">
+                                <span class="stat-label">Shannon Entropy:</span>
+                                <span id="entropyValue" class="stat-value monospace">0.00 bits</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Character Pool:</span>
+                                <span id="poolSize" class="stat-value monospace">0 characters</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Time-To-Crack:</span>
+                                <span id="crackTime" class="stat-value monospace">Instantaneous (GPU)</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Breach Database:</span>
+                                <span id="breachStatus" class="stat-value monospace text-muted">UNKNOWN / IDLE</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Horizontal Segmented Strength Meter -->
+                    <div class="strength-meter-section">
+                        <span class="section-label">STRENGTH SPECTRUM LEVEL</span>
+                        <div class="strength-segments-row">
+                            <div class="segment" id="seg1"></div>
+                            <div class="segment" id="seg2"></div>
+                            <div class="segment" id="seg3"></div>
+                            <div class="segment" id="seg4"></div>
+                            <div class="segment" id="seg5"></div>
+                            <span id="strengthLabel" class="segment-level-lbl text-muted">IDLE</span>
+                        </div>
+                    </div>
+
+                    <!-- Vulnerabilities logger and Suggestions box -->
+                    <div class="vulnerabilities-section">
+                        <span class="section-label">VULNERABILITY LOGGER & MITIGATION SUGGESTIONS</span>
+                        <div id="suggestionsArea" class="log-terminal">
+                            <div class="log-line log-normal">System Idle. Please enter a password above or click 'Generate Password' to initiate security telemetry analysis.</div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+        <!-- About Section Card -->
+        <section class="glass-card about-card">
+            <h2 class="card-title">🛡️ About</h2>
+            <div class="about-content">
+                <p>Password Strength Analyzer is a cybersecurity web application designed to evaluate password strength using Shannon Entropy, identify weak passwords, estimate the time required to crack a password, and generate high-entropy passwords that follow modern cybersecurity best practices.</p>
+                <p>The application provides the following features:</p>
+                <ul class="about-features-list">
+                    <li>Real-time password security analysis</li>
+                    <li>Password complexity evaluation</li>
+                    <li>Shannon Entropy calculation</li>
+                    <li>Password strength scoring</li>
+                    <li>Time-to-crack estimation</li>
+                    <li>Weak password detection</li>
+                    <li>Secure password generation</li>
+                    <li>Security recommendations</li>
+                    <li>Cybersecurity awareness for users</li>
+                </ul>
+                <p>The primary objective of this application is to help users understand password security, create stronger passwords, reduce the risk of password-related attacks, and improve cybersecurity awareness using modern security standards.</p>
+            </div>
+            <div class="developer-info-section">
+                <h3 class="dev-title">Developer Information</h3>
+                <div class="dev-details">
+                    <p class="dev-role">Developed by</p>
+                    <p class="dev-name">Vigneswaran M</p>
+                    <p class="dev-stream">Integrated M.Tech Software Engineering</p>
+                    <p class="dev-institution">VIT Vellore</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Centered Professional Footer -->
+        <footer class="app-footer">
+            &copy; 2026 Vigneswaran M | Password Strength Analyzer | Version 1.0
+        </footer>
+
+    </div>
+
+    <!-- AJAX Client Application Script -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
